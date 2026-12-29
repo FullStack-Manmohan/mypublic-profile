@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local agent skills (kept locally, excluded from production git/Vercel upload)
+.agents/
+skills-lock.json

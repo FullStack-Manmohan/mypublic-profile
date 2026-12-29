@@ -3,150 +3,133 @@
 import Link from "next/link";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiUpwork } from "react-icons/si";
+import BrandLogo from "./BrandLogo";
+import ResumeDownloadButton from "./ResumeDownloadButton";
+import { resumeProfile } from "../lib/profile-data";
 
 export default function Footer() {
   return (
-    <footer className="bg-[var(--color-primary)] text-slate-200 py-16 px-6 border-t border-white/5">
-      <div className="max-w-6xl mx-auto flex items-center justify-center lg:flex-row flex-col gap-12 text-center md:text-left">
-        <div className="lg:max-w-[400px]">
-          <h3 className="text-xl font-bold text-white mb-3">Manmohan Yadav</h3>
-          <p className="text-slate-400 leading-relaxed text-sm">
-            Software Engineer @ RCUH (UHERO / University of Hawai&apos;i).
-            Full-stack web systems, HIPAA-compliant dashboards, and
-            production-grade apps. Founder, UpTecHunt.
-          </p>
-          <p className="mt-3 text-[var(--color-accent-light)] font-medium text-sm">
-            Open to select projects and leads — get in touch.
-          </p>
-          <p className="mt-2 text-slate-500 text-sm">
-            Available for long-term projects · 40+ hours/week.
-          </p>
-        </div>
-
-        <div>
-          <h3 className="text-xl font-semibold text-white mb-3">Contact</h3>
-          <ul className="space-y-2 text-slate-400 text-sm">
-            <li>Honolulu Metropolitan Area, Hawaii, USA</li>
-            <li>
-              <a
-                href="mailto:fullstack.manmohan@gmail.com"
-                className="hover:text-[var(--color-accent-light)] transition"
-              >
-                fullstack.manmohan@gmail.com
-              </a>
-            </li>
-            <li>
-              <a
-                href="tel:+18086663188"
-                className="hover:text-[var(--color-accent-light)] transition"
-              >
-                +1 (808) 666 3188
-              </a>
-            </li>
-          </ul>
-          <Link
-            href="/contact"
-            className="inline-block mt-4 px-4 py-2 rounded-lg bg-[var(--color-accent)] text-white font-semibold text-sm hover:bg-[var(--color-accent-light)] transition-colors"
-          >
-            Hire Me / Contact
-          </Link>
-        </div>
-
-        <div>
-          <h3 className="text-xl font-semibold text-white mb-3">Connect</h3>
-          <ul className="space-y-2 text-slate-400 text-sm">
-            <li>
-              <Link
-                href="/about"
-                className="hover:text-[var(--color-accent-light)] transition"
-              >
-                About
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/projects"
-                className="hover:text-[var(--color-accent-light)] transition"
-              >
-                Projects
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/contact"
-                className="hover:text-[var(--color-accent-light)] transition"
-              >
-                Contact
-              </Link>
-            </li>
-          </ul>
-          <div className="flex gap-4 mt-5 text-xl justify-center md:justify-start">
-            <a
-              href="https://github.com/FullStack-Manmohan"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-400 hover:text-[var(--color-accent-light)] transition-transform hover:scale-110"
-              aria-label="GitHub"
+    <footer className="border-t border-[var(--border-ink)] bg-[var(--bg-ink-deep)] py-16 text-slate-200">
+      <div className="section-shell">
+        <div className="flex flex-col gap-6 border-b border-[var(--border-ink)] pb-12 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <h2 className="balanced-title font-display text-2xl font-bold tracking-[-0.02em] text-white sm:text-3xl">
+              Hiring an Engineering Manager, Technical Lead, or Technical Project Manager?
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              {`${resumeProfile.clearance}. Open to US Remote or Hybrid with mainland relocation (Dallas, Seattle, California, Oregon, Midwest).`}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <ResumeDownloadButton variant="primary" />
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center rounded-[var(--radius-control)] border border-white/20 bg-white/[0.06] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/[0.12]"
             >
-              <FaGithub />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/manmohan-yadav"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-400 hover:text-[var(--color-accent-light)] transition-transform hover:scale-110"
-              aria-label="LinkedIn"
-            >
-              <FaLinkedin />
-            </a>
-            <a
-              href="https://www.upwork.com/freelancers/manmohanyadav"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-400 hover:text-[var(--color-accent-light)] transition-transform hover:scale-110"
-              aria-label="Upwork"
-            >
-              <SiUpwork />
-            </a>
+              Get in Touch
+            </Link>
           </div>
         </div>
-      </div>
 
-      <div className="flex flex-col items-center gap-4 mt-12 pt-6 border-t border-white/5">
-        <p className="text-slate-500 text-sm flex flex-wrap items-center justify-center gap-3">
-          <span>Powered by</span>
-          <a
-            href="https://www.nogatechsolutions.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-slate-400 hover:text-[var(--color-accent-light)] transition-colors font-medium"
-          >
-            <img
-              src="https://www.google.com/s2/favicons?domain=nogatechsolutions.com&sz=32"
-              alt=""
-              className="w-5 h-5 rounded"
-            />
-            NogaTech IT Solutions
-          </a>
-          <span className="text-slate-600">·</span>
-          <a
-            href="https://www.uptechunt.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-slate-400 hover:text-[var(--color-accent-light)] transition-colors font-medium"
-          >
-            <img
-              src="https://www.google.com/s2/favicons?domain=uptechunt.com&sz=32"
-              alt=""
-              className="w-5 h-5 rounded"
-            />
-            UpTecHunt
-          </a>
-        </p>
-        <p className="text-slate-500 text-sm">
-          © {new Date().getFullYear()} Manmohan Yadav. Software Engineer &
-          Founder, UpTecHunt.
-        </p>
+        <div className="mt-12 grid gap-10 md:grid-cols-[1.35fr_1fr_0.75fr]">
+          <div>
+            <Link href="/" aria-label="Manmohan Yadav — Home" className="inline-flex items-center">
+              <BrandLogo theme="dark" />
+            </Link>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-300">
+              {`${resumeProfile.title}. Leading NOAA Fisheries database & web engineering teams under UH / RCUH alongside five HIPAA-aligned public-health production systems.`}
+            </p>
+            <p className="mt-3 text-xs text-slate-400">
+              {resumeProfile.authorization}
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-display text-sm font-semibold text-white">
+              Direct Contact
+            </h3>
+            <ul className="mt-3 space-y-2 text-sm text-slate-300">
+              <li>{resumeProfile.location}</li>
+              <li>
+                <a
+                  href={`mailto:${resumeProfile.email}`}
+                  className="transition-colors hover:text-[var(--accent-brand-bright)]"
+                >
+                  {resumeProfile.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={resumeProfile.phoneHref}
+                  className="tabular-nums transition-colors hover:text-[var(--accent-brand-bright)]"
+                >
+                  {resumeProfile.phone}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-display text-sm font-semibold text-white">
+              Navigation
+            </h3>
+            <ul className="mt-3 space-y-2 text-sm text-slate-300">
+              <li>
+                <Link href="/about" className="transition-colors hover:text-[var(--accent-brand-bright)]">
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link href="/projects" className="transition-colors hover:text-[var(--accent-brand-bright)]">
+                  Projects &amp; Case Studies
+                </Link>
+              </li>
+              <li>
+                <Link href="/services" className="transition-colors hover:text-[var(--accent-brand-bright)]">
+                  Capabilities
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="transition-colors hover:text-[var(--accent-brand-bright)]">
+                  Contact
+                </Link>
+              </li>
+            </ul>
+            <div className="mt-5 flex gap-4 text-lg">
+              <a
+                href={resumeProfile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-300 transition-colors hover:text-[var(--accent-brand-bright)]"
+                aria-label="LinkedIn"
+              >
+                <FaLinkedin />
+              </a>
+              <a
+                href={resumeProfile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-300 transition-colors hover:text-[var(--accent-brand-bright)]"
+                aria-label="GitHub"
+              >
+                <FaGithub />
+              </a>
+              <a
+                href={resumeProfile.upwork}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-300 transition-colors hover:text-[var(--accent-brand-bright)]"
+                aria-label="Upwork"
+              >
+                <SiUpwork />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-12 border-t border-[var(--border-ink)] pt-6 text-center text-xs text-slate-400">
+          {`© ${new Date().getFullYear()} ${resumeProfile.name}. All rights reserved.`}
+        </div>
       </div>
     </footer>
   );

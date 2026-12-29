@@ -3,18 +3,30 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  async redirects() {
+    return [
+      {
+        source: "/resume",
+        destination: "/Manmohan-Yadav-Resume.pdf",
+        permanent: false,
+      },
+      {
+        source: "/resume.pdf",
+        destination: "/Manmohan-Yadav-Resume.pdf",
+        permanent: false,
+      },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: [
-        // Browsers request /favicon.ico first — serve our favicon so tab shows our icon, not Vercel default
         { source: "/favicon.ico", destination: "/favicon.png" },
       ],
     };
   },
-  // Use in-memory webpack cache during development to avoid filesystem pack rename ENOENT warnings
   webpack: (config, { dev }) => {
     if (dev) {
-      config.cache = { type: 'memory' };
+      config.cache = { type: "memory" };
     }
     return config;
   },

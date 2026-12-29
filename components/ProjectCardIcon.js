@@ -6,17 +6,27 @@ import Image from "next/image";
 export default function ProjectCardIcon({ project, sizeClass = "w-24 h-24 md:w-28 md:h-28" }) {
   const [faviconFailed, setFaviconFailed] = useState(false);
   const useFavicon = project.favicon && !faviconFailed;
+
   return (
-    <div className={`relative z-10 ${sizeClass} rounded-xl bg-white/95 p-2 shadow-md flex items-center justify-center flex-shrink-0`}>
+    <div className={`relative z-10 ${sizeClass} flex flex-shrink-0 items-center justify-center rounded-xl bg-white/95 p-2 shadow-md`}>
       {useFavicon ? (
-        <img
+        <Image
           src={project.favicon}
           alt=""
-          className="w-full h-full object-contain"
+          width={112}
+          height={112}
+          unoptimized
+          className="h-full w-full object-contain"
           onError={() => setFaviconFailed(true)}
         />
       ) : (
-        <Image src={project.image} alt="" width={96} height={96} className="object-contain" />
+        <Image
+          src={project.image}
+          alt=""
+          width={96}
+          height={96}
+          className="h-full w-full object-contain"
+        />
       )}
     </div>
   );

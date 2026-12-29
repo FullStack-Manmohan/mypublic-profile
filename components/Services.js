@@ -1,57 +1,69 @@
-"use client";
-
-import { FaLaptopCode, FaDatabase, FaGlobe, FaCogs } from "react-icons/fa";
-import { useEffect } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
-import { servicesLinkedIn, whatIBuild } from "../lib/profile-data";
-
-const iconMap = {
-  "IT Consulting": <FaCogs className="text-3xl text-[var(--color-accent)]" />,
-  "Application Development": <FaLaptopCode className="text-3xl text-[var(--color-accent)]" />,
-  "Database Development": <FaDatabase className="text-3xl text-[var(--color-accent)]" />,
-  "Web Development": <FaGlobe className="text-3xl text-[var(--color-accent)]" />,
-};
+import Link from "next/link";
+import { leadershipCapabilities, resumeProfile } from "../lib/profile-data";
 
 export default function Services() {
-  useEffect(() => {
-    AOS.init({ duration: 800, once: true });
-  }, []);
-
   return (
-    <section id="services" className="py-20 px-6 bg-[var(--color-surface-elevated)]">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-primary)] mb-2 text-center" data-aos="fade-up">
-          Services
-        </h2>
-        <p className="text-center text-[var(--color-muted)] mb-12 max-w-2xl mx-auto" data-aos="fade-up">
-          What I offer — from consulting to full-stack delivery. Built for teams who want ownership from architecture through launch.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {servicesLinkedIn.map((service) => (
-            <div
-              key={service.title}
-              data-aos="fade-up"
-              className="bg-[var(--color-surface)] rounded-[var(--radius-card)] shadow-[var(--shadow-card)] p-6 flex flex-col gap-4 border border-[var(--color-border)] hover-lift border-l-4 border-l-[var(--color-accent)]"
-            >
-              <div className="mb-2">{iconMap[service.title]}</div>
-              <h3 className="text-xl font-semibold text-[var(--color-primary)]">
-                {service.title}
-              </h3>
-              <p className="text-[var(--color-muted)] text-sm">{service.description}</p>
+    <section id="capabilities" className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] py-20">
+      <div id="services" className="section-shell">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          <div className="lg:sticky lg:top-24 lg:col-span-4">
+            <h2 className="section-heading">
+              Player-coach leadership built for 50–500 person teams.
+            </h2>
+            <p className="section-lead">
+              Uniting engineering management, technical program delivery, regulated compliance, and hands-on TypeScript, Node.js, and SQL architecture.
+            </p>
+
+            <div className="mt-7 border-t border-[var(--border-hairline)] pt-5">
+              <p className="text-xs font-semibold text-[var(--fg-primary)]">
+                Target Locations &amp; Work Authorization
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--fg-muted)]">
+                {resumeProfile.relocationHubs.join(" · ")}
+              </p>
+              <p className="mt-2 text-xs text-[var(--fg-muted)]">
+                {resumeProfile.authorization}
+              </p>
             </div>
-          ))}
-        </div>
-        <div className="mt-12 p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)]" data-aos="fade-up">
-          <h3 className="text-lg font-semibold text-[var(--color-primary)] mb-4">What I build (most requested)</h3>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            {whatIBuild.map((item, i) => (
-              <li key={i} className="flex items-center gap-2 text-[var(--color-muted)]">
-                <span className="text-[var(--color-accent)]">•</span>
-                {item}
-              </li>
+
+            <Link
+              href="/services"
+              className="mt-6 inline-block text-sm font-semibold text-[var(--accent-brand)] underline hover:text-[var(--accent-brand-hover)]"
+            >
+              View full capability matrix
+            </Link>
+          </div>
+
+          {/* Flush-left hairline-divided capability rows (zero icon-offset misalignment, zero repetitive card grids) */}
+          <div className="divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)] lg:col-span-8 lg:border-t-0">
+            {leadershipCapabilities.map((pillar, idx) => (
+              <div
+                key={pillar.title}
+                className={idx === 0 ? "pb-8 pt-8 lg:pt-0" : "py-8"}
+              >
+                <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[var(--fg-primary)]">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-[var(--fg-muted)] sm:text-[0.95rem]">
+                  {pillar.description}
+                </p>
+                <ul className="mt-4 space-y-2">
+                  {pillar.points.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--fg-secondary)]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-brand)]"
+                      />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
     </section>

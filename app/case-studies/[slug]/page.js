@@ -1,11 +1,26 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { FaExternalLinkAlt, FaArrowLeft, FaCheckCircle } from "react-icons/fa";
-import { getCaseStudyBySlug, getAllCaseStudySlugs } from "../../../lib/case-studies";
+import { FaArrowLeft, FaCheckCircle, FaExternalLinkAlt } from "react-icons/fa";
+import {
+  getAllCaseStudySlugs,
+  getCaseStudyBySlug,
+} from "../../../lib/case-studies";
+import ResumeDownloadButton from "../../../components/ResumeDownloadButton";
+import SystemDiagram from "../../../components/SystemDiagram";
 
 export async function generateStaticParams() {
   return getAllCaseStudySlugs().map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const resolved = typeof params.then === "function" ? await params : params;
+  const study = getCaseStudyBySlug(resolved.slug);
+  if (!study) return {};
+  return {
+    title: `${study.title} — Case Study | Manmohan Yadav`,
+    description: study.tagline,
+  };
 }
 
 export default async function CaseStudyPage({ params }) {
@@ -14,125 +29,153 @@ export default async function CaseStudyPage({ params }) {
   if (!study) notFound();
 
   return (
-    <main className="min-h-screen bg-[var(--color-surface)]">
-      <div className="max-w-3xl mx-auto py-12 px-6">
+    <div className="min-h-screen py-14 sm:py-20">
+      <div className="mx-auto max-w-4xl px-5 sm:px-8">
         <Link
           href="/case-studies"
-          className="inline-flex items-center gap-2 text-[var(--color-muted)] hover:text-[var(--color-accent)] font-medium mb-8 transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--fg-muted)] transition-colors hover:text-[var(--accent-brand)]"
         >
-          <FaArrowLeft className="text-sm" />
+          <FaArrowLeft className="text-xs" aria-hidden="true" />
           All case studies
         </Link>
 
-        <header className="mb-10">
-          <p className="text-sm font-semibold text-[var(--color-accent)] uppercase tracking-wide mb-2">
-            {study.client}
-          </p>
-          <h1 className="text-3xl md:text-4xl font-bold text-[var(--color-primary)] mb-2">
+        <header className="mt-6">
+          <h1 className="font-display text-3xl font-bold tracking-[-0.03em] text-[var(--fg-primary)] sm:text-4xl">
             {study.title}
           </h1>
-          <p className="text-xl text-[var(--color-muted)] mb-4">{study.subtitle}</p>
-          <p className="text-lg text-[var(--color-primary)]/90 mb-6">
+          <p className="mt-2 text-lg font-medium text-[var(--fg-muted)]">
+            {study.subtitle}
+          </p>
+          <p className="mt-1 text-sm font-semibold text-[var(--accent-brand)]">
+            {study.client}
+          </p>
+          <p className="mt-4 max-w-[68ch] text-base leading-relaxed text-[var(--fg-secondary)]">
             {study.tagline}
           </p>
-          <p className="text-sm text-[var(--color-muted)] mb-4">
-            <strong className="text-[var(--color-primary)]">My role:</strong> {study.role}
-          </p>
-          <div className="flex flex-wrap gap-2 mb-6">
+
+          <div className="mt-5 rounded-[var(--radius-panel)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 text-sm text-[var(--fg-secondary)]">
+            <span className="font-semibold text-[var(--fg-primary)]">Role &amp; Scope: </span>
+            {study.role}
+          </div>
+
+          <div className="mt-5 flex flex-wrap gap-1.5">
             {study.tech.map((t) => (
               <span
                 key={t}
-                className="bg-[var(--color-accent)]/10 text-[var(--color-accent)] text-xs font-medium px-2.5 py-1 rounded"
+                className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--fg-secondary)]"
               >
                 {t}
               </span>
             ))}
           </div>
-          <a
-            href={study.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-[var(--color-primary-light)] font-semibold hover:text-[var(--color-accent)] transition-colors"
-          >
-            View live project
-            <FaExternalLinkAlt className="text-sm" />
-          </a>
         </header>
 
-        <div className="relative w-full h-56 rounded-[var(--radius-card)] overflow-hidden bg-slate-200 mb-10">
-          <Image
-            src={study.image}
-            alt={study.title}
-            fill
-            className="object-cover"
-            sizes="(max-width: 768px) 100vw, 672px"
-            priority
-          />
+        {study.metrics?.length > 0 && (
+          <dl className="mt-8 grid gap-y-4 border-y border-[var(--border-hairline)] py-5 sm:grid-cols-3 sm:divide-x sm:divide-[var(--border-hairline)]">
+            {study.metrics.map((metric, idx) => (
+              <div key={metric.label} className={idx === 0 ? "sm:pr-6" : "sm:px-6"}>
+                <dt className="text-xs text-[var(--fg-muted)]">{metric.label}</dt>
+                <dd className="tabular-nums mt-1 font-display text-2xl font-bold text-[var(--accent-brand)]">
+                  {metric.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        {study.image ? (
+          <div className="relative mt-8 h-64 w-full overflow-hidden rounded-[var(--radius-panel)] border border-[var(--border-hairline)] bg-[var(--bg-ink)]">
+            <Image
+              src={study.image}
+              alt={study.title}
+              fill
+              className="object-cover object-top"
+              sizes="(max-width: 896px) 100vw, 896px"
+              priority
+            />
+          </div>
+        ) : (
+          study.architectureNodes?.length > 0 && (
+            <div className="mt-8 overflow-hidden rounded-[var(--radius-panel)]">
+              <SystemDiagram
+                title={study.title}
+                domain={study.client}
+                metric={study.metrics?.[0]?.value ?? ""}
+                nodes={study.architectureNodes}
+              />
+            </div>
+          )
+        )}
+
+        <div className="mt-10 space-y-10">
+          <section>
+            <h2 className="font-display text-xl font-bold text-[var(--fg-primary)]">
+              Context &amp; Overview
+            </h2>
+            <p className="mt-3 max-w-[68ch] text-base leading-relaxed text-[var(--fg-secondary)]">
+              {study.overview}
+            </p>
+            <h3 className="mt-6 font-display text-base font-bold text-[var(--fg-primary)]">
+              Core Challenge
+            </h3>
+            <p className="mt-2 max-w-[68ch] text-base leading-relaxed text-[var(--fg-secondary)]">
+              {study.challenge}
+            </p>
+          </section>
+
+          <section className="border-t border-[var(--border-hairline)] pt-8">
+            <h2 className="font-display text-xl font-bold text-[var(--fg-primary)]">
+              Leadership &amp; Execution
+            </h2>
+            <ol className="mt-6 space-y-6">
+              {study.phases.map((phase, i) => (
+                <li key={phase.title} className="flex gap-4">
+                  <span className="tabular-nums flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-50 text-xs font-bold text-[var(--accent-brand)]">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-base font-bold text-[var(--fg-primary)]">
+                      {phase.title}
+                    </h3>
+                    <p className="mt-1 max-w-[65ch] text-sm leading-relaxed text-[var(--fg-secondary)]">
+                      {phase.description}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section className="rounded-[var(--radius-panel)] border border-teal-200 bg-teal-50/70 p-6 sm:p-8">
+            <h2 className="flex items-center gap-2 font-display text-xl font-bold text-[var(--fg-primary)]">
+              <FaCheckCircle className="text-[var(--accent-brand)]" aria-hidden="true" />
+              Outcome
+            </h2>
+            <p className="mt-3 max-w-[66ch] text-base leading-relaxed text-[var(--fg-primary)]">
+              {study.outcome}
+            </p>
+          </section>
         </div>
 
-        <section className="mb-10">
-          <h2 className="text-xl font-bold text-[var(--color-primary)] mb-3">Overview</h2>
-          <p className="text-[var(--color-primary)]/90 leading-relaxed">{study.overview}</p>
-        </section>
-
-        <section className="mb-10">
-          <h2 className="text-xl font-bold text-[var(--color-primary)] mb-3">Challenge</h2>
-          <p className="text-[var(--color-primary)]/90 leading-relaxed">{study.challenge}</p>
-        </section>
-
-        <section className="mb-10">
-          <h2 className="text-xl font-bold text-[var(--color-primary)] mb-6">End-to-end delivery</h2>
-          <p className="text-[var(--color-muted)] mb-6">
-            Delivered from design and Figma through prototype, frontend, backend, and cloud hosting.
-          </p>
-          <ol className="space-y-6">
-            {study.phases.map((phase, i) => (
-              <li key={i} className="flex gap-4">
-                <span className="flex-shrink-0 w-8 h-8 rounded-full bg-[var(--color-accent)]/20 text-[var(--color-accent)] font-bold flex items-center justify-center text-sm">
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 className="font-semibold text-[var(--color-primary)] mb-1">{phase.title}</h3>
-                  <p className="text-[var(--color-muted)] leading-relaxed">{phase.description}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="mb-10 p-6 rounded-[var(--radius-card)] bg-[var(--color-surface-elevated)] border border-[var(--color-border)]">
-          <h2 className="text-xl font-bold text-[var(--color-primary)] mb-3 flex items-center gap-2">
-            <FaCheckCircle className="text-[var(--color-accent)]" />
-            Outcome
-          </h2>
-          <p className="text-[var(--color-primary)]/90 leading-relaxed">{study.outcome}</p>
-        </section>
-
-        <div className="flex flex-wrap gap-4 pt-6 border-t border-[var(--color-border)]">
+        <div className="mt-10 flex flex-wrap items-center gap-4 border-t border-[var(--border-hairline)] pt-6">
+          <ResumeDownloadButton variant="primary" />
           <Link
-            href="/case-studies"
-            className="inline-flex items-center gap-2 text-[var(--color-primary-light)] font-semibold hover:text-[var(--color-accent)] transition-colors"
+            href="/contact"
+            className="inline-flex items-center rounded-[var(--radius-control)] bg-[var(--bg-ink)] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--bg-ink-elevated)]"
           >
-            <FaArrowLeft className="text-sm" />
-            All case studies
+            Start a Conversation
           </Link>
           <a
             href={study.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-[var(--color-primary-light)] font-semibold hover:text-[var(--color-accent)] transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-brand)] underline hover:text-[var(--accent-brand-hover)]"
           >
-            View live project
-            <FaExternalLinkAlt className="text-sm" />
+            Live reference
+            <FaExternalLinkAlt className="text-xs" aria-hidden="true" />
           </a>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 text-[var(--color-accent)] font-semibold hover:underline"
-          >
-            Get in touch for similar work
-          </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

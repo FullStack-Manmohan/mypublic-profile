@@ -1,133 +1,104 @@
-"use client";
-import AOS from "aos";
-import "aos/dist/aos.css";
-import { useEffect } from "react";
+import Link from "next/link";
 import {
-  FaReact,
-  FaServer,
-  FaDatabase,
-  FaCloud,
-  FaMobileAlt,
-  FaTools,
-  FaPaintBrush,
-  FaWordpress,
-  FaShopify,
-} from "react-icons/fa";
+  leadershipCapabilities,
+  resumeProfile,
+  technicalSkills,
+} from "../../lib/profile-data";
+import ResumeDownloadButton from "../../components/ResumeDownloadButton";
 
-const skills = [
-  {
-    icon: <FaReact className="text-3xl text-[#10B981]" />,
-    title: "Frontend Development",
-    description: "Building responsive, modern, and interactive user interfaces with clean code.",
-    tech: ["React", "Next.js", "JavaScript", "TypeScript", "Tailwind CSS", "Bootstrap", "HTML5", "CSS3"],
-  },
-  {
-    icon: <FaServer className="text-3xl text-[#10B981]" />,
-    title: "Backend Development",
-    description: "Designing secure, scalable, and high-performance server-side applications.",
-    tech: ["Node.js", "Express.js", "Nest.js", "GraphQL", "REST APIs", "PHP", "Laravel"],
-  },
-  {
-    icon: <FaDatabase className="text-3xl text-[#10B981]" />,
-    title: "Databases",
-    description: "Efficient data modeling, storage, and management with relational & NoSQL systems.",
-    tech: ["MongoDB", "PostgreSQL", "MySQL", "SQLite", "Firebase"],
-  },
-  {
-    icon: <FaMobileAlt className="text-3xl text-[#10B981]" />,
-    title: "Mobile Apps",
-    description: "Creating cross-platform mobile apps with smooth performance and native feel.",
-    tech: ["React Native", "Expo", "Flutter", "Android (Native)"],
-  },
-  {
-    icon: <FaCloud className="text-3xl text-[#10B981]" />,
-    title: "Cloud & DevOps",
-    description: "Deploying and scaling apps with cloud platforms, CI/CD pipelines, and automation.",
-    tech: ["AWS", "Vercel", "Netlify", "DigitalOcean", "Docker", "CI/CD", "Nginx"],
-  },
-  {
-    icon: <FaTools className="text-3xl text-[#10B981]" />,
-    title: "Tools & Testing",
-    description: "Version control, API testing, and automated testing for quality assurance.",
-    tech: ["Git", "GitHub", "GitLab", "Postman", "Jest", "Cypress", "Figma"],
-  },
-  {
-    icon: <FaPaintBrush className="text-3xl text-[#10B981]" />,
-    title: "UI/UX & Design",
-    description: "Designing user-friendly interfaces with focus on usability and accessibility.",
-    tech: ["Figma", "Adobe XD", "Wireframes", "Responsive Design", "Accessibility"],
-  },
-  {
-    icon: <FaWordpress className="text-3xl text-[#10B981]" />,
-    title: "CMS & eCommerce",
-    description: "Custom websites and online stores with flexible CMS and eCommerce platforms.",
-    tech: ["WordPress", "Shopify", "WooCommerce", "Strapi", "Sanity"],
-  },
-  {
-    icon: <FaShopify className="text-3xl text-[#10B981]" />,
-    title: "Business & Product",
-    description: "Helping businesses launch products, manage projects, and deliver client value.",
-    tech: ["Agile", "Scrum", "Project Management", "MVP Launch", "Client Communication"],
-  },
-];
+export const metadata = {
+  title: "Leadership & Technical Capabilities | Manmohan Yadav",
+  description:
+    "Engineering management, technical program delivery (TPM), federal NOAA & HIPAA governance, and hands-on full-stack architecture capabilities.",
+};
 
-export default function SkillsPage() {
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      once: false,
-    });
-  }, []);
-
+export default function CapabilitiesPage() {
   return (
-    <main className="bg-[#F3F4F6] max-w-7xl mx-auto py-16 px-6">
-      <h1 className="text-4xl font-bold text-[#1E3A8A] mb-12 font-poppins text-center">
-        Skills & Expertise
-      </h1>
+    <div className="min-h-screen py-16 sm:py-20">
+      <div className="section-shell">
+        <div className="border-b border-[var(--border-hairline)] pb-8">
+          <h1 className="section-heading">
+            Leadership &amp; Technical Capabilities
+          </h1>
+          <p className="section-lead">
+            Built for 50–500 person engineering organizations needing an Engineering Manager, Technical Lead, or Technical Project Manager who leads people while staying credible in the architecture.
+          </p>
+        </div>
 
-      {/* Grid Section */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {skills.map((skill) => (
-          <div
-            key={skill.title}
-            data-aos="fade-up"
-            className="bg-white rounded-2xl shadow-md p-8 flex flex-col items-start gap-4 border-l-4 border-[#10B981] hover:scale-105 hover:shadow-xl transition-all duration-200 group"
-          >
-            <div className="mb-2">{skill.icon}</div>
-            <h3 className="text-xl font-semibold text-[#1E3A8A] mb-1 group-hover:text-[#10B981] transition-colors">
-              {skill.title}
-            </h3>
-            <p className="text-sm text-gray-600 mb-3">{skill.description}</p>
-            <div className="flex flex-wrap gap-2">
-              {skill.tech.map((tech) => (
-                <span
-                  key={tech}
-                  className="bg-[#10B981]/10 text-[#10B981] text-xs font-medium px-2 py-1 rounded"
-                >
-                  {tech}
-                </span>
-              ))}
+        <section className="divide-y divide-[var(--border-hairline)]">
+          {leadershipCapabilities.map((pillar) => (
+            <div key={pillar.title} className="grid gap-4 py-8 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-4">
+                <h2 className="font-display text-lg font-bold text-[var(--fg-primary)]">
+                  {pillar.title}
+                </h2>
+              </div>
+              <div className="lg:col-span-8">
+                <p className="max-w-[64ch] text-sm leading-relaxed text-[var(--fg-muted)] sm:text-[0.95rem]">
+                  {pillar.description}
+                </p>
+                <ul className="mt-4 space-y-2">
+                  {pillar.points.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-2.5 text-sm text-[var(--fg-secondary)]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-brand)]"
+                      />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <section className="mt-10 border-t border-[var(--border-hairline)] pt-12">
+          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[var(--fg-primary)]">
+            Technical Competency Matrix
+          </h2>
+          <div className="mt-6 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+            {technicalSkills.map((row) => (
+              <div
+                key={row.category}
+                className="grid gap-3 py-4 sm:grid-cols-12 sm:items-center sm:gap-6"
+              >
+                <h3 className="font-display text-sm font-bold text-[var(--fg-primary)] sm:col-span-4 lg:col-span-3">
+                  {row.category}
+                </h3>
+                <p className="text-sm leading-relaxed text-[var(--fg-secondary)] sm:col-span-8 lg:col-span-9">
+                  {row.skills.join(" · ")}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-14 rounded-[var(--radius-panel)] bg-[var(--bg-ink)] p-7 text-white sm:p-9">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <h2 className="font-display text-2xl font-bold text-white">
+                Hiring an Engineering Manager, Technical Lead, or TPM?
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                {`${resumeProfile.clearance}. Open to US Remote or Hybrid with mainland relocation.`}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <ResumeDownloadButton variant="primary" />
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center rounded-[var(--radius-control)] border border-white/20 bg-white/[0.06] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/[0.12]"
+              >
+                Start a Conversation
+              </Link>
             </div>
           </div>
-        ))}
+        </section>
       </div>
-
-      {/* Animation */}
-      <style jsx>{`
-        main {
-          animation: fadeInUp 1s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(40px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
-    </main>
+    </div>
   );
 }
